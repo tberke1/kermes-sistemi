@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Kermes Sistemi">
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIktlcm1lcyBZw7ZuZXRpbSBTaXN0ZW1pIiwKICAic2hvcnRfbmFtZSI6ICJLZXJtZXMiLAogICJzdGFydF91cmwiOiAiLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI2ZmZmZmZiIsCiAgInRoZW1lX2NvbG9yIjogIiM2NjdlZWEiLAogICJvcmllbnRhdGlvbiI6ICJwb3J0cmFpdCIsCiAgImljb25zIjogW3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sLDxzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTAwIDEwMCc+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsbD0nJTY2N2VlYScvPjx0ZXh0IHg9JzUwJScgeT0nNTAlJyBmb250LXNpemU9JzUwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkeT0nLjNlbSc+8J+OqjwvdGV4dD48L3N2Zz4iLCJzaXplcyI6IjE5MngxOTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9LHsic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sLDxzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTAwIDEwMCc+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsbD0nJTY2N2VlYScvPjx0ZXh0IHg9JzUwJScgeT0nNTAlJyBmb250LXNpemU9JzUwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkeT0nLjNlbSc+8J+OqjwvdGV4dD48L3N2Zz4iLCJzaXplcyI6IjUxMng1MTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9XX0=">
+    <title>Kermes Yönetim Sistemi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Login Ekranı */
+        .login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 400px;
+            width: 100%;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-card h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 28px;
+        }
+
+        .login-card p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+            margin-top: 10px;
+        }
+
+        .btn-success {
+            background: #43e97b;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #fa709a;
+            color: white;
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .alert-error {
+            background: #fee;
+            color: #c33;
+            border: 1px solid #fcc;
+        }
+
+        .alert-success {
+            background: #efe;
+            color: #3c3;
+            border: 1px solid #cfc;
+        }
+
+        .alert-warning {
+            background: #fffbea;
+            color: #f39c12;
+            border: 1px solid #ffeaa7;
+        }
+
+        .screen-selector {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .user-info strong {
+            color: #667eea;
+        }
+
+        .screen-selector h1 {
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+
+        .screen-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .screen-btn {
+            padding: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .screen-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .screen-btn.admin { background: #667eea; }
+        .screen-btn.garson { background: #f093fb; }
+        .screen-btn.kasa { background: #4facfe; }
+        .screen-btn.mutfak { background: #43e97b; }
+
+        .screen-btn:not(:disabled):hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .screen {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .screen-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            background: #f0f0f0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .item-card {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .item-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .item-card h4 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .item-card p {
+            margin: 5px 0;
+            color: #666;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .category-pills {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .category-pill {
+            padding: 10px 20px;
+            background: #f0f0f0;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .category-pill.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .order-summary {
+            position: sticky;
+            bottom: 0;
+            background: white;
+            padding: 20px;
+            border-top: 3px solid #667eea;
+            margin: -20px -20px 0;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+        }
+
+        .masa-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+        }
+
+        .masa-card {
+            padding: 30px 20px;
+            background: #f0f0f0;
+            border: 3px solid #e0e0e0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .masa-card.active {
+            background: #43e97b;
+            color: white;
+            border-color: #43e97b;
+        }
+
+        .masa-card.has-order {
+            background: #ffeaa7;
+            border-color: #fdcb6e;
+        }
+
+        .masa-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .order-card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid #667eea;
+            animation: slideIn 0.3s;
+        }
+
+        .order-card.preparing {
+            border-left-color: #f093fb;
+        }
+
+        .order-card.ready {
+            border-left-color: #43e97b;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            left: 20px;
+            background: #43e97b;
+            color: white;
+            padding: 18px 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            animation: notifSlide 0.4s;
+            z-index: 10000;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        @keyframes notifSlide {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .quantity-btn:active {
+            transform: scale(0.9);
+        }
+
+        .quantity-display {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .spinner {
+            border: 3px solid #f0f0f0;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .login-card {
+                padding: 30px 20px;
+            }
+
+            .items-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 10px;
+            }
+
+            .masa-grid {
+                grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            }
+
+            .screen-selector, .screen {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Giriş Ekranı -->
+        <div id="loginScreen" class="login-screen">
+            <div class="login-card">
+                <h1>🎪 Kermes Sistemi</h1>
+                <p>Giriş yaparak devam edin</p>
+                
+                <div id="loginAlert"></div>
+                
+                <div id="loginForm">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" placeholder="ornek@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Şifre</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••">
+                    </div>
+                    <button class="btn btn-primary" onclick="login()">Giriş Yap</button>
+                    <button class="btn btn-secondary" onclick="toggleRegister()">Kayıt Ol</button>
+                </div>
+
+                <div id="registerForm" style="display: none;">
+                    <div class="form-group">
+                        <label>Ad Soyad</label>
+                        <input type="text" id="registerName" placeholder="Ad Soyad">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="registerEmail" placeholder="ornek@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Şifre</label>
+                        <input type="password" id="registerPassword" placeholder="••••••••">
+                    </div>
+                    <div class="form-group">
+                        <label>Rol</label>
+                        <select id="registerRole">
+                            <option value="garson">Garson</option>
+                            <option value="kasa">Kasa</option>
+                            <option value="mutfak">Mutfak</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="register()">Kayıt Ol</button>
+                    <button class="btn btn-secondary" onclick="toggleRegister()">Giriş Ekranına Dön</button>
+                </div>
+
+                <div id="firebaseSetup" style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #f0f0f0;">
+                    <p style="font-size: 13px; color: #999; margin-bottom: 15px;">
+                        <strong>İlk Kurulum:</strong> Firebase ayarlarınızı yapılandırın
+                    </p>
+                    <button class="btn btn-secondary" onclick="showFirebaseConfig()" style="font-size: 14px; padding: 10px;">
+                        ⚙️ Firebase Ayarları
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Firebase Yapılandırma Ekranı -->
+        <div id="firebaseConfigScreen" style="display: none;" class="login-screen">
+            <div class="login-card" style="max-width: 600px;">
+                <h1>🔧 Firebase Yapılandırma</h1>
+                <p>Firebase projenizden aldığınız bilgileri girin</p>
+                
+                <div class="alert alert-warning">
+                    <strong>Dikkat:</strong> Bu bilgileri sadece bir kez girmeniz yeterli!
+                </div>
+
+                <div class="form-group">
+                    <label>API Key</label>
+                    <input type="text" id="configApiKey" placeholder="AIzaSy...">
+                </div>
+                <div class="form-group">
+                    <label>Auth Domain</label>
+                    <input type="text" id="configAuthDomain" placeholder="proje-adi.firebaseapp.com">
+                </div>
+                <div class="form-group">
+                    <label>Database URL</label>
+                    <input type="text" id="configDatabaseURL" placeholder="https://proje-adi.firebaseio.com">
+                </div>
+                <div class="form-group">
+                    <label>Project ID</label>
+                    <input type="text" id="configProjectId" placeholder="proje-adi">
+                </div>
+                <div class="form-group">
+                    <label>Storage Bucket</label>
+                    <input type="text" id="configStorageBucket" placeholder="proje-adi.appspot.com">
+                </div>
+                <div class="form-group">
+                    <label>Messaging Sender ID</label>
+                    <input type="text" id="configMessagingSenderId" placeholder="123456789">
+                </div>
+                <div class="form-group">
+                    <label>App ID</label>
+                    <input type="text" id="configAppId" placeholder="1:123:web:abc">
+                </div>
+
+                <button class="btn btn-primary" onclick="saveFirebaseConfig()">Kaydet ve Başlat</button>
+                <button class="btn btn-secondary" onclick="hideFirebaseConfig()">İptal</button>
+            </div>
+        </div>
+
+        <!-- Ana Sistem (Giriş yapınca görünür) -->
+        <div id="mainSystem" style="display: none;">
+            <!-- Ekran Seçici -->
+            <div id="screenSelector" class="screen-selector">
+                <div class="user-info">
+                    <div>
+                        <strong id="userName"></strong>
+                        <span id="userRole" style="margin-left: 10px; padding: 4px 12px; background: #667eea; color: white; border-radius: 15px; font-size: 13px;"></span>
+                    </div>
+                    <button class="btn btn-danger" onclick="logout()" style="padding: 8px 16px; width: auto;">Çıkış</button>
+                </div>
+
+                <h1>🎪 Kermes Yönetim Sistemi</h1>
+                
+                <div class="screen-buttons">
+                    <button id="btnAdmin" class="screen-btn admin" onclick="showScreen('admin')">👨‍💼 Admin Paneli</button>
+                    <button id="btnGarson" class="screen-btn garson" onclick="showScreen('garson')">👨‍🍳 Garson Ekranı</button>
+                    <button id="btnKasa" class="screen-btn kasa" onclick="showScreen('kasa')">💰 Kasa Ekranı</button>
+                    <button id="btnMutfak" class="screen-btn mutfak" onclick="showScreen('mutfak')">🍳 Mutfak Ekranı</button>
+                </div>
+            </div>
+
+            <!-- Admin Ekranı -->
+            <div id="adminScreen" class="screen">
+                <div class="screen-header">
+                    <h2>👨‍💼 Admin Paneli</h2>
+                    <button class="back-btn" onclick="showScreen('selector')">⬅ Geri</button>
+                </div>
+                
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="showTab('masalar')">Masalar</button>
+                    <button class="tab-btn" onclick="showTab('kategoriler')">Kategoriler</button>
+                    <button class="tab-btn" onclick="showTab('urunler')">Ürünler</button>
+                    <button class="tab-btn" onclick="showTab('gecmis')">Geçmiş</button>
+                    <button class="tab-btn" onclick="showTab('kullanicilar')">Kullanıcılar</button>
+                </div>
+
+                <div id="masalarTab" class="tab-content active">
+                    <div class="form-group">
+                        <label>Masa Sayısı</label>
+                        <input type="number" id="masaSayisi" min="1" max="50" value="10">
+                        <button class="btn btn-primary" onclick="masaOlustur()" style="margin-top: 10px; width: 100%;">Masaları Oluştur</button>
+                    </div>
+                    <div id="masaList" class="items-grid"></div>
+                </div>
+
+                <div id="kategorilerTab" class="tab-content">
+                    <div class="form-group">
+                        <label>Kategori Adı</label>
+                        <input type="text" id="kategoriAd" placeholder="Örn: İçecekler">
+                    </div>
+                    <button class="btn btn-primary" onclick="kategoriEkle()" style="width: 100%;">Kategori Ekle</button>
+                    <div id="kategoriList" class="items-grid"></div>
+                </div>
+
+                <div id="urunlerTab" class="tab-content">
+                    <div class="form-group">
+                        <label>Ürün Adı</label>
+                        <input type="text" id="urunAd" placeholder="Örn: Çay">
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori</label>
+                        <select id="urunKategori"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fiyat (₺)</label>
+                        <input type="number" id="urunFiyat" step="0.01" placeholder="0.00">
+                    </div>
+                    <button class="btn btn-primary" onclick="urunEkle()" style="width: 100%;">Ürün Ekle</button>
+                    <div id="urunList" class="items-grid"></div>
+                </div>
+
+                <div id="gecmisTab" class="tab-content">
+                    <div id="gecmisSiparisler"></div>
+                </div>
+
+                <div id="kullanicilarTab" class="tab-content">
+                    <div id="kullaniciList"></div>
+                </div>
+            </div>
+
+            <!-- Garson Ekranı -->
+            <div id="garsonScreen" class="screen">
+                <div class="screen-header">
+                    <h2>👨‍🍳 Garson Ekranı</h2>
+                    <button class="back-btn" onclick="showScreen('selector')">⬅ Geri</button>
+                </div>
+
+                <h3 style="margin-bottom: 15px;">Masa Seçin</h3>
+                <div id="garsonMasalar" class="masa-grid"></div>
+
+                <div id="siparisAlani" style="display: none; margin-top: 30px;">
+                    <h3 style="margin-bottom: 15px;">Sipariş Ver - Masa <span id="secilenMasaNo"></span></h3>
+                    <div id="kategoriPills" class="category-pills"></div>
+                    <div id="urunGrid" class="items-grid"></div>
+                    
+                    <div class="order-summary">
+                        <h3>Sepet</h3>
+                        <div id="sepet"></div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 15px; border-top: 2px solid #e0e0e0;">
+                            <h3>Toplam:</h3>
+                            <h3 id="toplamFiyat" style="color: #667eea;">0.00 ₺</h3>
+                        </div>
+                        <button class="btn btn-success" onclick="siparisGonder()" style="width: 100%; margin-top: 15px; padding: 16px; font-size: 17px;">📤 Sipariş Gönder</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kasa Ekranı -->
+            <div id="kasaScreen" class="screen">
+                <div class="screen-header">
+                    <h2>💰 Kasa Ekranı</h2>
+                    <button class="back-btn" onclick="showScreen('selector')">⬅ Geri</button>
+                </div>
+                <div id="kasaSiparisler"></div>
+            </div>
+
+            <!-- Mutfak Ekranı -->
+            <div id="mutfakScreen" class="screen">
+                <div class="screen-header">
+                    <h2>🍳 Mutfak Ekranı</h2>
+                    <button class="back-btn" onclick="showScreen('selector')">⬅ Geri</button>
+                </div>
+                <div id="mutfakSiparisler"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+    <script>
+        // Global değişkenler
+        let currentUser = null;
+        let userRole = null;
+        let db = null;
+        let state = {
+            masalar: [],
+            kategoriler: [],
+            urunler: [],
+            siparisler: [],
+            gecmisSiparisler: [],
+            kullanicilar: {},
+            secilenMasa: null,
+            sepet: {},
+            secilenKategori: 'tumu'
+        };
+
+        // Firebase yapılandırma
+        function initFirebase() {
+            const config = loadFirebaseConfig();
+            if (!config) {
+                showAlert('loginAlert', 'Firebase ayarları yapılmadı. Lütfen ayarları yapılandırın.', 'warning');
+                return false;
+            }
+
+            try {
+                if (!firebase.apps.length) {
+                    firebase.initializeApp(config);
+                }
+                db = firebase.database();
+                setupAuthListener();
+                return true;
+            } catch (error) {
+                showAlert('loginAlert', 'Firebase bağlantı hatası: ' + error.message, 'error');
+                return false;
+            }
+        }
+
+        function loadFirebaseConfig() {
+            const saved = localStorage.getItem('firebaseConfig');
+            return saved ? JSON.parse(saved) : null;
+        }
+
+        function saveFirebaseConfig() {
+            const config = {
+                apiKey: document.getElementById('configApiKey').value.trim(),
+                authDomain: document.getElementById('configAuthDomain').value.trim(),
+                databaseURL: document.getElementById('configDatabaseURL').value.trim(),
+                projectId: document.getElementById('configProjectId').value.trim(),
+                storageBucket: document.getElementById('configStorageBucket').value.trim(),
+                messagingSenderId: document.getElementById('configMessagingSenderId').value.trim(),
+                appId: document.getElementById('configAppId').value.trim()
+            };
+
+            if (!config.apiKey || !config.authDomain || !config.databaseURL) {
+                alert('Lütfen tüm zorunlu alanları doldurun!');
+                return;
+            }
+
+            localStorage.setItem('firebaseConfig', JSON.stringify(config));
+            hideFirebaseConfig();
+            showAlert('loginAlert', 'Firebase ayarları kaydedildi! Sayfa yenileniyor...', 'success');
+            setTimeout(() => location.reload(), 1500);
+        }
+
+        function showFirebaseConfig() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('firebaseConfigScreen').style.display = 'flex';
+        }
+
+        function hideFirebaseConfig() {
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('firebaseConfigScreen').style.display = 'none';
+        }
+
+        // Auth listener
+        function setupAuthListener() {
+            firebase.auth().onAuthStateChanged((user) => {
+                if (user) {
+                    currentUser = user;
+                    loadUserData(user.uid);
+                } else {
+                    currentUser = null;
+                    document.getElementById('loginScreen').style.display = 'flex';
+                    document.getElementById('mainSystem').style.display = 'none';
+                }
+            });
+        }
+
+        // Kullanıcı verilerini yükle
+        function loadUserData(uid) {
+            db.ref('users/' + uid).once('value').then((snapshot) => {
+                const userData = snapshot.val();
+                if (userData) {
+                    userRole = userData.role;
+                    document.getElementById('userName').textContent = userData.name;
+                    document.getElementById('userRole').textContent = getRoleText(userRole);
+                    
+                    updateRolePermissions();
+                    setupRealtimeListeners();
+                    
+                    document.getElementById('loginScreen').style.display = 'none';
+                    document.getElementById('mainSystem').style.display = 'block';
+                    
+                    showNotification('Hoş geldiniz, ' + userData.name + '!');
+                }
+            });
+        }
+
+        function getRoleText(role) {
+            const roles = {
+                'admin': 'Admin',
+                'garson': 'Garson',
+                'kasa': 'Kasa',
+                'mutfak': 'Mutfak'
+            };
+            return roles[role] || role;
+        }
+
+        // Rol bazlı yetkilendirme
+        function updateRolePermissions() {
+            const permissions = {
+                'admin': ['admin', 'garson', 'kasa', 'mutfak'],
+                'garson': ['garson'],
+                'kasa': ['kasa'],
+                'mutfak': ['mutfak']
+            };
+
+            const userPerms = permissions[userRole] || [];
+            
+            document.getElementById('btnAdmin').disabled = !userPerms.includes('admin');
+            document.getElementById('btnGarson').disabled = !userPerms.includes('garson');
+            document.getElementById('btnKasa').disabled = !userPerms.includes('kasa');
+            document.getElementById('btnMutfak').disabled = !userPerms.includes('mutfak');
+        }
+
+        // Gerçek zamanlı dinleyiciler
+        function setupRealtimeListeners() {
+            // Masalar
+            db.ref('masalar').on('value', (snapshot) => {
+                state.masalar = [];
+                snapshot.forEach((child) => {
+                    state.masalar.push({ id: child.key, ...child.val() });
+                });
+                guncelle();
+            });
+
+            // Kategoriler
+            db.ref('kategoriler').on('value', (snapshot) => {
+                state.kategoriler = [];
+                snapshot.forEach((child) => {
+                    state.kategoriler.push({ id: child.key, ...child.val() });
+                });
+                guncelle();
+            });
+
+            // Ürünler
+            db.ref('urunler').on('value', (snapshot) => {
+                state.urunler = [];
+                snapshot.forEach((child) => {
+                    state.urunler.push({ id: child.key, ...child.val() });
+                });
+                guncelle();
+            });
+
+            // Siparişler
+            db.ref('siparisler').on('value', (snapshot) => {
+                state.siparisler = [];
+                snapshot.forEach((child) => {
+                    state.siparisler.push({ id: child.key, ...child.val() });
+                });
+                guncelle();
+            });
+
+            // Geçmiş siparişler
+            db.ref('gecmisSiparisler').limitToLast(50).on('value', (snapshot) => {
+                state.gecmisSiparisler = [];
+                snapshot.forEach((child) => {
+                    state.gecmisSiparisler.unshift({ id: child.key, ...child.val() });
+                });
+                guncelle();
+            });
+
+            // Kullanıcılar (sadece admin)
+            if (userRole === 'admin') {
+                db.ref('users').on('value', (snapshot) => {
+                    state.kullanicilar = snapshot.val() || {};
+                    guncelle();
+                });
+            }
+        }
+
+        // Giriş/Kayıt
+        function toggleRegister() {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            if (loginForm.style.display === 'none') {
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+            } else {
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'block';
+            }
+            document.getElementById('loginAlert').innerHTML = '';
+        }
+
+        async function login() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                showAlert('loginAlert', 'Email ve şifre giriniz!', 'error');
+                return;
+            }
+
+            try {
+                await firebase.auth().signInWithEmailAndPassword(email, password);
+            } catch (error) {
+                showAlert('loginAlert', 'Giriş başarısız: ' + error.message, 'error');
+            }
+        }
+
+        async function register() {
+            const name = document.getElementById('registerName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const role = document.getElementById('registerRole').value;
+
+            if (!name || !email || !password) {
+                showAlert('loginAlert', 'Tüm alanları doldurunuz!', 'error');
+                return;
+            }
+
+            try {
+                const userCredential = await firebase.auth().createUserWithEmailAndPassword(email, password);
+                await db.ref('users/' + userCredential.user.uid).set({
+                    name: name,
+                    email: email,
+                    role: role,
+                    createdAt: Date.now()
+                });
+                showAlert('loginAlert', 'Kayıt başarılı! Giriş yapılıyor...', 'success');
+            } catch (error) {
+                showAlert('loginAlert', 'Kayıt başarısız: ' + error.message, 'error');
+            }
+        }
+
+        function logout() {
+            firebase.auth().signOut();
+        }
+
+        function showAlert(elementId, message, type) {
+            const alertEl = document.getElementById(elementId);
+            alertEl.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+        }
+
+        // Ekran yönetimi
+        function showScreen(screen) {
+            document.getElementById('screenSelector').style.display = screen === 'selector' ? 'block' : 'none';
+            document.getElementById('adminScreen').classList.toggle('active', screen === 'admin');
+            document.getElementById('garsonScreen').classList.toggle('active', screen === 'garson');
+            document.getElementById('kasaScreen').classList.toggle('active', screen === 'kasa');
+            document.getElementById('mutfakScreen').classList.toggle('active', screen === 'mutfak');
+            
+            if (screen !== 'selector') {
+                guncelle();
+            }
+        }
+
+        function showTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tab + 'Tab').classList.add('active');
+            
+            guncelle();
+        }
+
+        // CRUD İşlemleri
+        function masaOlustur() {
+            const sayi = parseInt(document.getElementById('masaSayisi').value);
+            const updates = {};
+            
+            // Önce tüm masaları sil
+            db.ref('masalar').remove().then(() => {
+                // Yeni masaları oluştur
+                for (let i = 1; i <= sayi; i++) {
+                    const masaRef = db.ref('masalar').push();
+                    updates[masaRef.key] = { numara: i };
+                }
+                db.ref('masalar').update(updates);
+                showNotification(`${sayi} masa oluşturuldu!`);
+            });
+        }
+
+        function kategoriEkle() {
+            const ad = document.getElementById('kategoriAd').value.trim();
+            if (!ad) {
+                alert('Kategori adı giriniz!');
+                return;
+            }
+            
+            db.ref('kategoriler').push({ ad: ad }).then(() => {
+                document.getElementById('kategoriAd').value = '';
+                showNotification('Kategori eklendi!');
+            });
+        }
+
+        function kategoriSil(id) {
+            if (confirm('Bu kategoriyi silmek istediğinize emin misiniz?')) {
+                db.ref('kategoriler/' + id).remove();
+                // İlgili ürünleri de sil
+                db.ref('urunler').orderByChild('kategoriId').equalTo(id).once('value', (snapshot) => {
+                    snapshot.forEach((child) => {
+                        child.ref.remove();
+                    });
+                });
+                showNotification('Kategori silindi!');
+            }
+        }
+
+        function urunEkle() {
+            const ad = document.getElementById('urunAd').value.trim();
+            const kategoriId = document.getElementById('urunKategori').value;
+            const fiyat = parseFloat(document.getElementById('urunFiyat').value);
+            
+            if (!ad || !kategoriId || !fiyat) {
+                alert('Tüm alanları doldurunuz!');
+                return;
+            }
+            
+            db.ref('urunler').push({
+                ad: ad,
+                kategoriId: kategoriId,
+                fiyat: fiyat
+            }).then(() => {
+                document.getElementById('urunAd').value = '';
+                document.getElementById('urunFiyat').value = '';
+                showNotification('Ürün eklendi!');
+            });
+        }
+
+        function urunSil(id) {
+            if (confirm('Bu ürünü silmek istediğinize emin misiniz?')) {
+                db.ref('urunler/' + id).remove();
+                showNotification('Ürün silindi!');
+            }
+        }
+
+        function urunDuzenle(id) {
+            const urun = state.urunler.find(u => u.id === id);
+            if (!urun) return;
+            
+            const yeniAd = prompt('Yeni ürün adı:', urun.ad);
+            if (yeniAd && yeniAd.trim()) {
+                db.ref('urunler/' + id).update({ ad: yeniAd.trim() });
+            }
+            
+            const yeniFiyat = prompt('Yeni fiyat:', urun.fiyat);
+            if (yeniFiyat && !isNaN(yeniFiyat)) {
+                db.ref('urunler/' + id).update({ fiyat: parseFloat(yeniFiyat) });
+            }
+            
+            showNotification('Ürün güncellendi!');
+        }
+
+        // Sipariş işlemleri
+        function masaSec(masaId) {
+            state.secilenMasa = masaId;
+            state.sepet = {};
+            const masa = state.masalar.find(m => m.id === masaId);
+            document.getElementById('secilenMasaNo').textContent = masa ? masa.numara : '';
+            document.getElementById('siparisAlani').style.display = 'block';
+            window.scrollTo({ top: document.getElementById('siparisAlani').offsetTop - 20, behavior: 'smooth' });
+            guncelle();
+        }
+
+        function urunSepeteEkle(urunId) {
+            if (!state.sepet[urunId]) {
+                state.sepet[urunId] = 0;
+            }
+            state.sepet[urunId]++;
+            guncelle();
+        }
+
+        function urunMiktarAzalt(urunId) {
+            if (state.sepet[urunId] > 1) {
+                state.sepet[urunId]--;
+            } else {
+                delete state.sepet[urunId];
+            }
+            guncelle();
+        }
+
+        function siparisGonder() {
+            if (Object.keys(state.sepet).length === 0) {
+                alert('Sepet boş!');
+                return;
+            }
+            
+            const masa = state.masalar.find(m => m.id === state.secilenMasa);
+            db.ref('siparisler').push({
+                masaId: state.secilenMasa,
+                masaNumara: masa ? masa.numara : 0,
+                urunler: state.sepet,
+                durum: 'bekliyor',
+                zaman: new Date().toLocaleTimeString('tr-TR'),
+                timestamp: Date.now(),
+                mutfagaGidis: Date.now() + (2.5 * 60 * 1000),
+                garsonAd: document.getElementById('userName').textContent
+            }).then(() => {
+                state.sepet = {};
+                state.secilenMasa = null;
+                document.getElementById('siparisAlani').style.display = 'none';
+                showNotification('✅ Sipariş gönderildi!');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        function siparisHazirla(siparisId) {
+            db.ref('siparisler/' + siparisId).update({ durum: 'hazirlaniyor' });
+            showNotification('🍳 Sipariş hazırlanıyor!');
+        }
+
+        function siparisHazir(siparisId) {
+            const siparis = state.siparisler.find(s => s.id === siparisId);
+            if (siparis) {
+                db.ref('siparisler/' + siparisId).update({ durum: 'hazir' });
+                showNotification(`🔔 Masa ${siparis.masaNumara} siparişi hazır!`);
+            }
+        }
+
+        function siparisOnayla(siparisId) {
+            const siparis = state.siparisler.find(s => s.id === siparisId);
+            if (siparis && confirm('Sipariş tamamlandı olarak işaretlensin mi?')) {
+                const tamamlanmis = {
+                    ...siparis,
+                    tamamlanmaZamani: new Date().toLocaleTimeString('tr-TR'),
+                    tamamlanmaTimestamp: Date.now()
+                };
+                
+                db.ref('gecmisSiparisler').push(tamamlanmis);
+                db.ref('siparisler/' + siparisId).remove();
+                showNotification('✅ Sipariş tamamlandı!');
+            }
+        }
+
+        function siparisDuzenle(siparisId) {
+            const siparis = state.siparisler.find(s => s.id === siparisId);
+            if (!siparis) return;
+            
+            state.secilenMasa = siparis.masaId;
+            state.sepet = { ...siparis.urunler };
+            db.ref('siparisler/' + siparisId).remove();
+            
+            showScreen('garson');
+            document.getElementById('siparisAlani').style.display = 'block';
+            showNotification('Sipariş düzenleme modunda!');
+        }
+
+        function kategoriFiltrele(kategoriId) {
+            state.secilenKategori = kategoriId;
+            guncelle();
+        }
+
+        // Bildirim sistemi
+        function showNotification(message, duration = 3000) {
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.textContent = message;
+            document.body.appendChild(notif);
+            
+            playSound();
+            
+            if (navigator.vibrate) {
+                navigator.vibrate([200, 100, 200]);
+            }
+            
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('Kermes Sistemi', {
+                    body: message,
+                    icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100%" height="100%" fill="%23667eea"/><text x="50%" y="50%" font-size="50" text-anchor="middle" dy=".3em">🎪</text></svg>'
+                });
+            }
+            
+            setTimeout(() => {
+                notif.remove();
+            }, duration);
+        }
+
+        function playSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.3);
+            } catch (e) {}
+        }
+
+        // Görünüm güncellemeleri
+        function guncelle() {
+            guncelleAdmin();
+            guncelleGarson();
+            guncelleKasa();
+            guncelleMutfak();
+        }
+
+        function guncelleAdmin() {
+            if (!document.getElementById('adminScreen').classList.contains('active')) return;
+
+            // Masalar
+            const masaList = document.getElementById('masaList');
+            if (masaList) {
+                masaList.innerHTML = state.masalar.map(m => {
+                    const aktifSiparis = state.siparisler.find(s => s.masaId === m.id);
+                    return `
+                        <div class="item-card">
+                            <h4>Masa ${m.numara}</h4>
+                            <p>Durum: ${aktifSiparis ? '🟡 Aktif' : '⚪ Boş'}</p>
+                            ${aktifSiparis ? `<p style="font-size: 12px; color: #999;">Sipariş: ${aktifSiparis.zaman}</p>` : ''}
+                        </div>
+                    `;
+                }).join('') || '<p class="loading">Masa bulunamadı</p>';
+            }
+
+            // Kategoriler
+            const kategoriList = document.getElementById('kategoriList');
+            if (kategoriList) {
+                kategoriList.innerHTML = state.kategoriler.map(k => `
+                    <div class="item-card">
+                        <h4>${k.ad}</h4>
+                        <div class="item-actions">
+                            <button class="btn btn-danger" onclick="kategoriSil('${k.id}')">Sil</button>
+                        </div>
+                    </div>
+                `).join('') || '<p class="loading">Kategori bulunamadı</p>';
+            }
+
+            // Kategori select
+            const urunKategori = document.getElementById('urunKategori');
+            if (urunKategori) {
+                urunKategori.innerHTML = '<option value="">Kategori Seçin</option>' + 
+                    state.kategoriler.map(k => `<option value="${k.id}">${k.ad}</option>`).join('');
+            }
+
+            // Ürünler
+            const urunList = document.getElementById('urunList');
+            if (urunList) {
+                urunList.innerHTML = state.urunler.map(u => {
+                    const kategori = state.kategoriler.find(k => k.id === u.kategoriId);
+                    return `
+                        <div class="item-card">
+                            <h4>${u.ad}</h4>
+                            <p>Kategori: ${kategori ? kategori.ad : 'Silinmiş'}</p>
+                            <p><strong>${u.fiyat.toFixed(2)} ₺</strong></p>
+                            <div class="item-actions">
+                                <button class="btn btn-primary" onclick="urunDuzenle('${u.id}')">Düzenle</button>
+                                <button class="btn btn-danger" onclick="urunSil('${u.id}')">Sil</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('') || '<p class="loading">Ürün bulunamadı</p>';
+            }
+
+            // Geçmiş siparişler
+            const gecmisSiparisler = document.getElementById('gecmisSiparisler');
+            if (gecmisSiparisler) {
+                if (state.gecmisSiparisler.length === 0) {
+                    gecmisSiparisler.innerHTML = '<p class="loading">Henüz tamamlanmış sipariş yok</p>';
+                } else {
+                    gecmisSiparisler.innerHTML = state.gecmisSiparisler.map(s => {
+                        const toplam = Object.entries(s.urunler || {}).reduce((sum, [urunId, adet]) => {
+                            const urun = state.urunler.find(u => u.id === urunId);
+                            return sum + (urun ? urun.fiyat * adet : 0);
+                        }, 0);
+                        
+                        return `
+                            <div class="order-card">
+                                <h4>Masa ${s.masaNumara} - ${s.zaman}</h4>
+                                <p><small>Garson: ${s.garsonAd || 'Bilinmiyor'}</small></p>
+                                <p><small>Tamamlanma: ${s.tamamlanmaZamani}</small></p>
+                                ${Object.entries(s.urunler || {}).map(([urunId, adet]) => {
+                                    const urun = state.urunler.find(u => u.id === urunId);
+                                    return urun ? `<p>${adet}x ${urun.ad}</p>` : '';
+                                }).join('')}
+                                <p><strong>Toplam: ${toplam.toFixed(2)} ₺</strong></p>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            // Kullanıcılar
+            const kullaniciList = document.getElementById('kullaniciList');
+            if (kullaniciList) {
+                const users = Object.entries(state.kullanicilar).map(([uid, user]) => ({ uid, ...user }));
+                kullaniciList.innerHTML = users.map(u => `
+                    <div class="item-card">
+                        <h4>${u.name}</h4>
+                        <p>Email: ${u.email}</p>
+                        <p>Rol: <strong>${getRoleText(u.role)}</strong></p>
+                        <p style="font-size: 12px; color: #999;">Kayıt: ${new Date(u.createdAt).toLocaleDateString('tr-TR')}</p>
+                    </div>
+                `).join('') || '<p class="loading">Kullanıcı bulunamadı</p>';
+            }
+        }
+
+        function guncelleGarson() {
+            if (!document.getElementById('garsonScreen').classList.contains('active')) return;
+
+            // Masalar
+            const garsonMasalar = document.getElementById('garsonMasalar');
+            if (garsonMasalar) {
+                garsonMasalar.innerHTML = state.masalar.map(m => {
+                    const aktifSiparis = state.siparisler.find(s => s.masaId === m.id);
+                    return `
+                        <div class="masa-card ${state.secilenMasa === m.id ? 'active' : ''} ${aktifSiparis ? 'has-order' : ''}" 
+                             onclick="masaSec('${m.id}')">
+                            <div style="font-size: 28px; margin-bottom: 8px;">🪑</div>
+                            <div style="font-weight: 700; font-size: 16px;">Masa ${m.numara}</div>
+                            ${aktifSiparis ? '<div style="font-size: 11px; margin-top: 4px; color: #e67e22;">Aktif</div>' : ''}
+                        </div>
+                    `;
+                }).join('') || '<p class="loading">Masa bulunamadı</p>';
+            }
+
+            // Kategori pilleri
+            const kategoriPills = document.getElementById('kategoriPills');
+            if (kategoriPills) {
+                kategoriPills.innerHTML = `
+                    <div class="category-pill ${state.secilenKategori === 'tumu' ? 'active' : ''}" 
+                         onclick="kategoriFiltrele('tumu')">
+                        Tümü
+                    </div>
+                ` + state.kategoriler.map(k => `
+                    <div class="category-pill ${state.secilenKategori === k.id ? 'active' : ''}" 
+                         onclick="kategoriFiltrele('${k.id}')">
+                        ${k.ad}
+                    </div>
+                `).join('');
+            }
+
+            // Ürünler
+            const urunGrid = document.getElementById('urunGrid');
+            if (urunGrid) {
+                const filtreliUrunler = state.secilenKategori === 'tumu' 
+                    ? state.urunler 
+                    : state.urunler.filter(u => u.kategoriId === state.secilenKategori);
+                
+                urunGrid.innerHTML = filtreliUrunler.map(u => `
+                    <div class="item-card" style="cursor: pointer;" 
+                         onclick="urunSepeteEkle('${u.id}')">
+                        <h4>${u.ad}</h4>
+                        <p><strong style="font-size: 18px; color: #667eea;">${u.fiyat.toFixed(2)} ₺</strong></p>
+                        <button class="btn btn-success" style="width: 100%; margin-top: 12px; padding: 12px;">
+                            ➕ Sepete Ekle
+                        </button>
+                    </div>
+                `).join('') || '<p class="loading">Ürün bulunamadı</p>';
+            }
+
+            // Sepet
+            const sepet = document.getElementById('sepet');
+            if (sepet) {
+                if (Object.keys(state.sepet).length === 0) {
+                    sepet.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">Sepet boş</p>';
+                } else {
+                    sepet.innerHTML = Object.entries(state.sepet).map(([urunId, adet]) => {
+                        const urun = state.urunler.find(u => u.id === urunId);
+                        if (!urun) return '';
+                        
+                        return `
+                            <div class="order-item">
+                                <div>
+                                    <strong>${urun.ad}</strong>
+                                    <p style="color: #666; font-size: 14px;">${urun.fiyat.toFixed(2)} ₺</p>
+                                </div>
+                                <div class="quantity-control">
+                                    <button class="quantity-btn" onclick="urunMiktarAzalt('${urunId}')">−</button>
+                                    <span class="quantity-display">${adet}</span>
+                                    <button class="quantity-btn" onclick="urunSepeteEkle('${urunId}')">+</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            // Toplam
+            const toplamFiyat = document.getElementById('toplamFiyat');
+            if (toplamFiyat) {
+                const toplam = Object.entries(state.sepet).reduce((sum, [urunId, adet]) => {
+                    const urun = state.urunler.find(u => u.id === urunId);
+                    return sum + (urun ? urun.fiyat * adet : 0);
+                }, 0);
+                toplamFiyat.textContent = toplam.toFixed(2) + ' ₺';
+            }
+        }
+
+        function guncelleKasa() {
+            if (!document.getElementById('kasaScreen').classList.contains('active')) return;
+
+            const kasaSiparisler = document.getElementById('kasaSiparisler');
+            if (!kasaSiparisler) return;
+
+            if (state.siparisler.length === 0) {
+                kasaSiparisler.innerHTML = '<p class="loading">Şu anda aktif sipariş yok</p>';
+                return;
+            }
+
+            kasaSiparisler.innerHTML = state.siparisler.map(s => {
+                const toplam = Object.entries(s.urunler || {}).reduce((sum, [urunId, adet]) => {
+                    const urun = state.urunler.find(u => u.id === urunId);
+                    return sum + (urun ? urun.fiyat * adet : 0);
+                }, 0);
+
+                let durumRenk = '';
+                let durumMetin = '';
+
+                if (s.durum === 'bekliyor') {
+                    durumRenk = '#fdcb6e';
+                    durumMetin = '⏳ Bekliyor';
+                } else if (s.durum === 'hazirlaniyor') {
+                    durumRenk = '#f093fb';
+                    durumMetin = '🍳 Hazırlanıyor';
+                } else if (s.durum === 'hazir') {
+                    durumRenk = '#43e97b';
+                    durumMetin = '✅ Hazır';
+                }
+
+                return `
+                    <div class="order-card ${s.durum}">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <h3>🪑 Masa ${s.masaNumara}</h3>
+                            <span style="background: ${durumRenk}; padding: 8px 16px; border-radius: 20px; font-weight: 600; color: white;">
+                                ${durumMetin}
+                            </span>
+                        </div>
+                        <p style="color: #666; margin-bottom: 10px;">⏰ Sipariş: ${s.zaman}</p>
+                        <p style="color: #666; margin-bottom: 15px;">👤 Garson: ${s.garsonAd || 'Bilinmiyor'}</p>
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                            ${Object.entries(s.urunler || {}).map(([urunId, adet]) => {
+                                const urun = state.urunler.find(u => u.id === urunId);
+                                return urun ? `
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                        <span><strong>${adet}x</strong> ${urun.ad}</span>
+                                        <span><strong>${(urun.fiyat * adet).toFixed(2)} ₺</strong></span>
+                                    </div>
+                                ` : '';
+                            }).join('')}
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 2px solid #e0e0e0; margin-bottom: 15px;">
+                            <h3>Toplam:</h3>
+                            <h3 style="color: #667eea; font-size: 24px;">${toplam.toFixed(2)} ₺</h3>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-primary" onclick="siparisDuzenle('${s.id}')" style="flex: 1;">
+                                ✏️ Düzenle
+                            </button>
+                            <button class="btn btn-success" onclick="siparisOnayla('${s.id}')" style="flex: 1;">
+                                ✅ Tamamla
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function guncelleMutfak() {
+            if (!document.getElementById('mutfakScreen').classList.contains('active')) return;
+
+            const mutfakSiparisler = document.getElementById('mutfakSiparisler');
+            if (!mutfakSiparisler) return;
+
+            const simdi = Date.now();
+            const mutfaktakiSiparisler = state.siparisler.filter(s => s.mutfagaGidis <= simdi);
+
+            if (mutfaktakiSiparisler.length === 0) {
+                mutfakSiparisler.innerHTML = '<p class="loading">Şu anda hazırlanacak sipariş yok</p>';
+                return;
+            }
+
+            mutfakSiparisler.innerHTML = mutfaktakiSiparisler.map(s => {
+                return `
+                    <div class="order-card ${s.durum}">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <h3>🪑 Masa ${s.masaNumara}</h3>
+                            <span style="background: #667eea; color: white; padding: 8px 16px; border-radius: 20px; font-weight: 600;">
+                                ${s.zaman}
+                            </span>
+                        </div>
+                        <p style="color: #666; margin-bottom: 15px;">👤 Garson: ${s.garsonAd || 'Bilinmiyor'}</p>
+                        <div style="background: #fff9e6; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #fdcb6e;">
+                            ${Object.entries(s.urunler || {}).map(([urunId, adet]) => {
+                                const urun = state.urunler.find(u => u.id === urunId);
+                                return urun ? `
+                                    <div style="display: flex; align-items: center; margin-bottom: 12px; font-size: 18px;">
+                                        <span style="background: #fdcb6e; color: white; min-width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 15px; font-size: 20px;">
+                                            ${adet}
+                                        </span>
+                                        <span style="font-weight: 600;">${urun.ad}</span>
+                                    </div>
+                                ` : '';
+                            }).join('')}
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            ${s.durum === 'bekliyor' ? `
+                                <button class="btn btn-primary" onclick="siparisHazirla('${s.id}')" style="flex: 1; font-size: 16px; padding: 15px;">
+                                    🍳 Hazırlamaya Başla
+                                </button>
+                            ` : ''}
+                            ${s.durum === 'hazirlaniyor' ? `
+                                <button class="btn btn-success" onclick="siparisHazir('${s.id}')" style="flex: 1; font-size: 16px; padding: 15px;">
+                                    🔔 Hazır - Garson Çağır
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Periyodik güncelleme
+        setInterval(() => {
+            if (document.getElementById('mutfakScreen').classList.contains('active')) {
+                guncelleMutfak();
+            }
+        }, 5000);
+
+        // Sayfa yüklendiğinde
+        window.addEventListener('load', () => {
+            if (!initFirebase()) {
+                return;
+            }
+
+            // Bildirim izni iste
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
+
+            // PWA service worker
+            if ('serviceWorker' in navigator) {
+                const swCode = `
+                    const CACHE_NAME = 'kermes-v1';
+                    self.addEventListener('install', (event) => {
+                        event.waitUntil(
+                            caches.open(CACHE_NAME).then((cache) => {
+                                return cache.addAll(['/']);
+                            })
+                        );
+                    });
+                    self.addEventListener('fetch', (event) => {
+                        event.respondWith(
+                            caches.match(event.request).then((response) => {
+                                return response || fetch(event.request);
+                            })
+                        );
+                    });
+                `;
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                navigator.serviceWorker.register(swUrl).catch(() => {});
+            }
+        });
+    </script>
+</body>
+</html>
